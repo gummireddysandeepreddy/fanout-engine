@@ -1,0 +1,29 @@
+{
+  "inputFilePath": "data/input-data.json",
+  "sinks": [
+    {
+      "name": "rest-api-sink",
+      "type": "REST",
+      "url": "http://localhost:8080/api/v1/ingest",
+      "rateLimitRequestPerSecond": 50
+    },
+    {
+      "name": "grpc-sink",
+      "type": "GRPC",
+      "url": "localhost:9090",
+      "rateLimitRequestPerSecond": 100
+    },
+    {
+      "name": "kafka-sink",
+      "type": "MQ",
+      "topic": "analytics-topic",
+      "rateLimitRequestPerSecond": 500
+    },
+    {
+      "name": "cassandra-sink",
+      "type": "DB",
+      "table": "user_events",
+      "rateLimitRequestPerSecond": 1000
+    }
+  ]
+}
